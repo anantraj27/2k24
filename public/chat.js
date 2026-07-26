@@ -26,7 +26,7 @@ if (window.visualViewport) {
 
 
 
-const socket = io();
+const socket = io("https://twok24.onrender.com");
 let client_socketID=''
 socket.on('connect', function(){
 var id = socket.id;
