@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://unplanted-pettiness-symphony.ngrok-free.dev/:path*"
+      "destination": "https://twok24.onrender.com/:path*"
     }
   ]
 }
