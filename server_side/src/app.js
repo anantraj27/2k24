@@ -135,18 +135,46 @@ app.use(errorHandler);
 export { app, server };
 
 /*
-Key Features of app.use()
+const express = require('express');
+const app = express();
 
-    Middleware Definition: app.use() 
-    is used to define middleware that executes on every request,
-    regardless of the HTTP method (GET, POST, PUT, DELETE, etc.).
-    Path Pattern Matching: app.use() can be used to define middleware
-    that runs only for specific URL paths. If no path is specified, 
-    it applies to all routes.
-    Order Matters: The order in which app.use() 
-    is called affects the order in which middleware functions are executed.
-    Global Middleware: It is often used to set up global middleware like
-    logging, body parsing, authentication, or error handling.
+// 1. Application-level middleware (runs on EVERY request)
+app.use((req, res, next) => {
+  console.log(`${req.method} request to ${req.url}`);
+  next(); // Pass control to the next function
+},optional_functional_reference );
 
+// 2. Built-in middleware to parse JSON bodies
+app.use(express.json());
+
+// 3. Path-specific middleware (runs only for paths starting with /api)
+app.use('/api', (req, res, next) => {
+  console.log('API endpoint accessed');
+  next();
+});
+
+// 4. Final route handler
+app.get('/api/status', (req, res) => {
+  res.json({ status: 'Server is healthy' });
+});
+
+app.listen(3000);
+
+
+
+
+app.use() in Express.js:
+1. Registers application-level middleware.
+2. Can apply to all paths or a specified path.
+3. Works independently of HTTP method (GET, POST, PUT, DELETE).
+4. Middleware execution depends on registration order.
+5. Commonly used for logging, body parsing, authentication and error handling.
+One important distinction for interviews:
+
+app.use() is not the same as app.get().
+- app.use() → Middleware registration, independent of HTTP method.
+- app.get() → Handles only GET requests.
+- app.post() → Handles only POST requests.
+Also, middleware execution is not guaranteed for every request: earlier middleware may send a response or terminate the chain before it reaches later middleware.
 
 */
