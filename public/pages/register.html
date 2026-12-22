@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Event Registration | Fresher Fest</title>
+
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="navbar-items">
+
+<a href="../pages/index.html" class="brand">
+<img src="../images/logo.png" class="brand-logo">
+<span>Fresher Fest</span>
+</a>
+
+<div class="nav-menu-list">
+<a href="index.html" class="nav-menu-item">Home</a>
+<a href="index.html#events" class="nav-menu-item">Events</a>
+<a href="login.html" class="register-btn">Login →</a>
+</div>
+
+</div>
+
+</nav>
+
+<!-- REGISTER SECTION -->
+
+<section class="auth-section">
+
+<div class="auth-card">
+
+<h2>Event Registration</h2>
+
+<form id="eventForm" action="/api/register" method="POST">
+
+<input type="text" name ="name" placeholder="Full Name" required>
+
+<input type="email" name ="email" placeholder="Email" required>
+
+<input type="text" name ="regno" placeholder="Registration No" required>
+
+<input type="text" name ="rollno" placeholder="Roll No" required>
+
+<!-- CATEGORY -->
+
+<select id="category" required name ="category">
+<option value="">Select Category</option>
+<option value="sports">Sports</option>
+<option value="technical">Technical</option>
+<option value="cultural">Cultural</option>
+<option value="literary">Literary</option>
+</select>
+
+<!-- EVENTS -->
+
+<select name ="event" id="event" required>
+<option value="">Select Event</option>
+</select>
+
+<button type="submit">Register</button>
+
+</form>
+
+<p id="regMsg"></p>
+
+</div>
+
+</section>
+
+<script src="../js/register.js"></script>
+
+</body>
+</html>

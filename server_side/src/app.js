@@ -25,6 +25,11 @@ import cors from "cors";
 dotenv.config();
 
 const app = express();
+
+app.use((req, res, next) => {
+  console.log("hey bro response aaya");
+  next();
+});
 const server = createServer(app);
 console.log("NAME -->", process.env.NAME)
 console.log("process id -->",process.pid)
